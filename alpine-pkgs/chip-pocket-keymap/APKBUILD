@@ -1,0 +1,25 @@
+# Maintainer: Taylor Fox <taylor@foxt.dev>
+pkgname=chip-pocket-keymap
+pkgver=1.0
+pkgrel=0
+pkgdesc="Keymap for the Pocket CHIP"
+url=https://github.com/foxt/chip-alpine
+arch="noarch"
+license="MIT"
+depends="kbd"
+makedepends=""
+checkdepends=""
+install=""
+subpackages=""
+source="keymap"
+builddir="$srcdir/"
+options="!check"
+
+package() {
+	# Replace with proper package command(s)
+	install -Dm644 "$srcdir/keymap" "$pkgdir"/usr/share/keymaps/pocketchip
+}
+
+sha512sums="
+5f1195c6936de59c1963ed22e673e7aa80fa3d0adfafd28b83d26aaaa473f7e7bd382d433f308858a9a2e81fcdc716aebf8c524cec47b79477f2dcdaac5eaee5  keymap
+"

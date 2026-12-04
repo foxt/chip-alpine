@@ -1,0 +1,11 @@
+--- orig/firmware/early/x-chip-pocketchip.dts
++++ CHIP-dt-overlays-e79aee33ef7664c16de02acbc3fe00ce5f3d6ada/firmware/early/x-chip-pocketchip.dts
+@@ -142,7 +142,7 @@
+ 
+ 					MATRIX_KEY(5, 0, KEY_LEFTSHIFT)
+ 					MATRIX_KEY(5, 1, KEY_0)
+-					MATRIX_KEY(5, 2, KEY_KPMINUS)
++					MATRIX_KEY(5, 2, KEY_MINUS)
+ 					MATRIX_KEY(5, 3, KEY_BACKSPACE)
+ 					MATRIX_KEY(5, 4, KEY_DOT)
+ 				>;

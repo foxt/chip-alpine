@@ -1,0 +1,20 @@
+# Maintainer: Taylor Fox <taylor@foxt.dev>
+pkgname=chip-base
+pkgver=1.0
+pkgrel=0
+pkgdesc="Meta package for chip-alpine rootfs"
+url="https://github.com/foxt/chip-alpine"
+arch="noarch"
+license="MIT"
+depends="alpine-base
+linux-firmware-rtw88 linux-firmware-rtl_bt
+chip-dt-overlays"
+makedepends=""
+install=""
+subpackages=""
+source=""
+
+package() {
+	mkdir -p $pkgdir
+}
+

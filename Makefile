@@ -1,26 +1,41 @@
-.PHONY: all headless gui pocketchip image
-FLAVOR ?= headless
-IMAGE := chip-os-armhf
+.PHONY: all image all-all rootfs
 
-# Local convenience: build both flavors (sequential -- two qemu-emulated arm/v7
-# builds on one host just contend for CPU). Real parallelism is in CI, where the
-# release workflow fans the flavors out across separate runners (a matrix).
-all: headless gui pocketchip
+# intentionally exclude linux-chip from the default build targets because it takes like 20 minutes to build
+# aint nobody got time for that
+PKGS := chip-dt-overlays chip-base chip-pocket-keymap chip-pocket-keymap-x11 chip-pocket-base
+SLOW := linux-chip
 
-image:
-	docker build --platform linux/arm/v7 -t $(IMAGE) .
+IMAGE := chip-os-alpine-armv7
 
-# Single-flavor entrypoints (`make headless` / `make gui`) still work standalone;
-# they depend on the shared image target so it's built first / only once.
-headless gui pocketchip: image
+all: $(PKGS)
+all-all: $(SLOW) $(PKGS)
+
+$(PKGS) $(SLOW): image
 	docker run \
 		--platform linux/arm/v7 \
 		--privileged \
-		-e HOST_UID=$$(id -u) \
-		-e HOST_GID=$$(id -g) \
+		--dns 1.1.1.1 \
 		-v /dev:/dev \
 		-v /proc:/proc \
 		-v /sys:/sys \
 		-v $$PWD:/build \
+		-v chip-abuild:/home/abuild/.local/share/abuild \
 		-w /build \
-		--rm $(IMAGE) ./build.sh $@
+		--rm $(IMAGE) ./abuild.sh $@
+
+
+rootfs: image
+	docker run \
+		--platform linux/arm/v7 \
+		--privileged \
+		-v /dev:/dev \
+		-v /proc:/proc \
+		-v /sys:/sys \
+		-v $$PWD:/build \
+		-v chip-abuild:/home/abuild/.local/share/abuild \
+		-w /build \
+		--rm $(IMAGE) ./build-rootfs.sh
+
+image:
+	docker build --platform linux/arm/v7 -t $(IMAGE) .
+	docker volume create chip-abuild >/dev/null

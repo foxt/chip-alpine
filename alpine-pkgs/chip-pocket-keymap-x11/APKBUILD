@@ -1,0 +1,34 @@
+# Maintainer: Taylor Fox <taylor@foxt.dev>
+pkgname=chip-pocket-keymap-x11
+pkgver=1.0
+pkgrel=0
+pkgdesc="X11 Keymap for the Pocket CHIP"
+url=https://github.com/foxt/chip-alpine
+arch="noarch"
+license="MIT"
+depends="kbd"
+makedepends=""
+checkdepends=""
+install=""
+install_if="chip-pocket-keymap xorg-server"
+subpackages=""
+source="
+xkb-keymap
+keyboard.conf
+touchscreen.conf
+"
+builddir="$srcdir/"
+options="!check"
+
+package() {
+	# Replace with proper package command(s)
+	install -Dm644 "$srcdir/xkb-keymap" "$pkgdir"/etc/X11/xkb/symbols/pocketchip
+	install -Dm644 "$srcdir/keyboard.conf" "$pkgdir"/etc/X11/xorg.conf.d/00-keyboard.conf
+	install -Dm644 "$srcdir/touchscreen.conf" "$pkgdir"/etc/X11/xorg.conf.d/00-touchscreen.conf
+}
+
+sha512sums="
+9d0031be3b8410da37fa43197b1516080b2bdcf022e069585a9e29342a1f9d2f471a3ffae32369a5064d7a7bdf6031ff1693fbedf6af498604972e0979a6ec9f  xkb-keymap
+2867c1a8c9a12ead518c5816d8d2f7e290dabb85744434412c70428eb591e6b948f457d6a5caec0274ef667212fe5e4890f04da6798d5473fb4983c8a0381cbe  keyboard.conf
+b6e6ad9ea64ea1556df75cbf8469cef535551b16543baa6a4ed175db1e34786d0a143c3539705bae5b9a52cad1d92d3905b38323fb4c607ad7b42b9c3742da7b  touchscreen.conf
+"

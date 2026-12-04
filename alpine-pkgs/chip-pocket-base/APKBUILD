@@ -1,0 +1,18 @@
+# Maintainer: Taylor Fox <taylor@foxt.dev>
+pkgname=chip-pocket-base
+pkgver=1.0
+pkgrel=0
+pkgdesc="Meta package for chip-alpine rootfs on Pocket CHIP"
+url="https://github.com/foxt/chip-alpine"
+arch="noarch"
+license="MIT"
+depends="chip-base chip-pocket-keymap"
+makedepends=""
+install=""
+subpackages=""
+source=""
+
+package() {
+	mkdir -p $pkgdir
+}
+

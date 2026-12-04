@@ -1,0 +1,34 @@
+# Maintainer: Taylor Fox <taylor@foxt.dev>
+pkgname=chip-dt-overlays
+pkgver=1.0
+pkgrel=0
+pkgdesc="Device tree overlay files for the PocketCHIP & CHIP DIPs"
+url="https://github.com/nextthingco/CHIP-dt-overlays"
+arch="noarch"
+license="MIT"
+depends=""
+makedepends="dtc"
+checkdepends=""
+install=""
+subpackages=""
+source="
+https://github.com/nextthingco/CHIP-dt-overlays/archive/e79aee33ef7664c16de02acbc3fe00ce5f3d6ada.tar.gz
+10-fix-keymap.patch
+"
+builddir="$srcdir/CHIP-dt-overlays-e79aee33ef7664c16de02acbc3fe00ce5f3d6ada"
+options="!check"
+
+build() {
+	make 
+}
+
+package() {
+	# Replace with proper package command(s)
+	install -Dm644 -t $pkgdir/lib/firmware/nextthingco/chip/ $builddir/samples/*.dtbo 
+	install -Dm644 -t $pkgdir/lib/firmware/nextthingco/chip/early $builddir/firmware/early/*.dtbo
+}
+
+sha512sums="
+2a99cd65a7c8523aded1b6eec5b2fcbbbdb3ba1b854beb9edf37129d27c99138be9963948b52b46ec892d7892820d9c285bc1df4124e09da317a150d290ed84d  e79aee33ef7664c16de02acbc3fe00ce5f3d6ada.tar.gz
+d4fcc75f1f510b4a07c6d74ed0bbf7f835c3b4648f20ea5d95c173617064268bc78bbe895a608210faf9c7107835f801dde1523062eea71e3afbcac313f31d11  10-fix-keymap.patch
+"
